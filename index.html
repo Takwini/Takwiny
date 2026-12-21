@@ -88,4 +88,51 @@ function admin(){
 addEventListener('hashchange',admin);
 admin();
 })();
+  <script>
+(()=>{
+const PIN='1234';
+let ok=false;
+document.head.insertAdjacentHTML('beforeend','<style>header img{height:68px}.acc{display:block;width:100%;text-align:right;margin:10px 0;border-radius:14px}body.adm{background:#f3eee2}body.adm header{background:var(--n);border-bottom:5px solid var(--g)}body.adm header img{background:#fff;border-radius:10px}body.adm header button{display:none}</style>');
+const ab=document.querySelector('header button.line');
+if(ab) ab.remove();
+function fold(el,title,html){
+const b=document.createElement('button'),d=document.createElement('div');
+b.className='acc';
+b.textContent='◂ '+title;
+b.onclick=()=>{
+const open=!d.innerHTML;
+d.innerHTML=open?html:'';
+b.textContent=(open?'▾ ':'◂ ')+title;
+};
+el.replaceWith(b);
+b.after(d);
+}
+const old=go;
+go=(p,i)=>{
+if(p=='admin'&&!ok) p='home';
+if(p!='admin'){
+ok=false;
+if(location.hash=='#admin') history.replaceState(null,'',location.pathname);
+}
+old(p,i);
+document.body.classList.toggle('adm',p=='admin');
+if(p=='admin') $('m').insertAdjacentHTML('afterbegin','<button onclick="go(\'home\')">خروج من لوحة المسؤول</button>');
+if(p=='lec'){
+const m=$('m'),fr=m.querySelectorAll('iframe'),v=fr[0],f=fr[1],a=f.nextElementSibling;
+const id=v.src.split('/embed/')[1].split('?')[0];
+fold(m.querySelector('h2'),D.L[i].t,'<iframe src="'+v.src+'" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen></iframe><p><a href="https://youtu.be/'+id+'" target="_blank">لو الفيديو مشتغلش، افتحه في يوتيوب</a></p>');
+fold(m.querySelector('h3'),'مذكرة المحاضرة',f.outerHTML+a.outerHTML);
+v.remove();f.remove();a.remove();
+}
+};
+function admin(){
+if(location.hash!='#admin') return;
+if(prompt('الرقم السري')===PIN){ok=true;go('admin');}
+else go('home');
+}
+addEventListener('hashchange',admin);
+go('home');
+admin();
+})();
+</script>
 </script></body></html>
