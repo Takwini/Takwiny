@@ -147,4 +147,6 @@ if(page[0]!='admin')go('levels')}catch(e){alert('مشكلة في الدخول: '
 onSnapshot(main,s=>{if(!s.exists())return;let d=JSON.parse(s.data().json);C=d.levels?d:fresh(d);paint();if(['home','levels','level','course'].includes(page[0]))draw();else if(page[0]=='admin'&&!E)draw()},e=>console.warn(e));
 addEventListener('hashchange',()=>go(location.hash=='#admin'?'admin':'home'));
 paint();go(location.hash=='#admin'?'admin':'home');
+  ;const oldDraw=draw;
+draw=()=>{if(page[0]=='course'&&$('pf')?.innerHTML)return;oldDraw()};
 </script></body></html>
