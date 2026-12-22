@@ -233,4 +233,48 @@ document.body.insertAdjacentHTML('beforeend','<style>.hr h1{font-size:3.7cqw}.hr
 const dS=draw;
 draw=()=>{dS();if(!C.home.bg){const s=document.body.style;s.backgroundImage=SKY;s.backgroundSize='100% 100%'}};
 draw();
+ ;const AVS=(()=>{
+const C_=(x,y,r,f)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>';
+const P=(d,f)=>'<path d="'+d+'" fill="'+f+'"/>';
+const cap='M27 48Q24 17 50 18Q76 17 73 48Q66 32 50 33Q34 32 27 48Z';
+return Array.from({length:10},(_,i)=>{
+const girl=i>4,k=i%5;
+const bg=['#8ed1fc','#ffd166','#a8e6a1','#c9b6ff','#ffb4a2','#ffc2e2','#9ee8e0','#ffe08a','#b8d0ff','#d5f59a'][i];
+const skin=['#f6c9a0','#e8ae7e','#fdd9b5','#c98b5e','#f1bd92'][k];
+const hair=['#2b1b12','#5a3418','#1d1d24','#8a4b20','#3b2314'][(k+(girl?2:0))%5];
+const shirt=['#0b2d6b','#d4af37','#c0392b','#1f8a5b','#6c4ab6','#e0559a','#0e8fa8','#d9622b','#7b3fa0','#2f6fd6'][i];
+let back='',front=P(cap,hair);
+if(!girl){
+if(k==1) front=P('M27 46L27 27L36 31L39 17L48 27L56 14L61 27L72 21L73 46Q66 32 50 33Q34 32 27 46Z',hair);
+if(k==2) front=[[31,34],[38,25],[50,21],[62,25],[69,34]].map(a=>C_(a[0],a[1],10,hair)).join('');
+if(k==3) front=P('M27 50Q20 18 52 18Q80 18 73 48Q70 30 58 28Q48 40 27 40Z',hair);
+if(k==4) front=P('M27 40Q28 15 50 15Q72 15 73 40Z',shirt)+P('M26 37H86Q84 45 70 43H26Z',shirt)+C_(50,16,3,'#fff');
+}else{
+if(k==0) back=P('M22 84Q18 14 50 15Q82 14 78 84Z',hair);
+if(k==1) back=C_(80,42,13,hair)+P('M74 42Q94 62 78 80Q82 60 70 50Z',hair);
+if(k==2) back=C_(26,24,12,hair)+C_(74,24,12,hair);
+if(k==3) back=P('M22 68Q16 14 50 15Q84 14 78 68Q64 74 50 66Q36 74 22 68Z',hair);
+if(k==4) back=[52,63,74].map(y=>C_(23,y,8,hair)+C_(77,y,8,hair)).join('')+C_(23,84,4,'#e0559a')+C_(77,84,4,'#e0559a');
+front+=C_(68,28,4,'#ff5c8a');
+}
+const eye=x=>C_(x,49,3.6,'#222')+C_(x+1.2,47.8,1.2,'#fff')+(girl?'<path d="M'+(x-5)+' 44l3 2M'+(x+5)+' 44l-3 2" stroke="#222" stroke-width="1.2"/>':'');
+const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><clipPath id="c"><circle cx="50" cy="50" r="50"/></clipPath><g clip-path="url(#c)"><rect width="100" height="100" fill="'+bg+'"/>'+back+P('M18 100Q20 74 50 74Q80 74 82 100Z',shirt)+'<rect x="43" y="66" width="14" height="14" rx="5" fill="'+skin+'"/>'+C_(27,50,5,skin)+C_(73,50,5,skin)+C_(50,49,23,skin)+eye(41)+eye(59)+C_(35,57,4,'#f7878755')+C_(65,57,4,'#f7878755')+'<path d="M42 60Q50 68 58 60" stroke="#8a3b2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+front+'</g></svg>';
+return 'data:image/svg+xml,'+encodeURIComponent(svg);
+});
+})();
+document.body.insertAdjacentHTML('beforeend','<style>#pop{background:#0b2d6b}#pop h3{color:#fff}.avi{width:100%;height:100%;border-radius:50%;display:block}.av2{width:34px;height:34px;padding:0}.big{width:110px;height:110px;margin:auto;cursor:pointer;border:4px solid var(--g);border-radius:50%}.avg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px;margin:auto}.avg span{cursor:pointer}.sav{width:30px;height:30px;vertical-align:middle;border-radius:50%}</style>');
+const avImg=(n,c='avi')=>'<img class="'+c+'" src="'+AVS[n]+'">';
+const has=n=>Number.isInteger(n)&&!!AVS[n];
+const dA=draw;
+draw=()=>{dA();
+const n=stu?.info?.avatar,h=document.querySelector('.av2');
+h.innerHTML=has(n)?avImg(n):'👤';
+if(page[0]=='account'&&stu?.name){const e=$('m').querySelector('.box>div');if(e){e.removeAttribute('style');e.style.textAlign='center';e.innerHTML='<div class="big" data-a="pickav">'+(has(n)?avImg(n):'<div style="font-size:60px">👤</div>')+'</div><button class="line" data-a="pickav">اختار الأفتار بتاعك</button>'}}
+if(page[0]=='admin'&&tab=='students')document.querySelectorAll('.cd').forEach(d=>{const a=STU[d.dataset.id]?.avatar;if(has(a))d.querySelector('summary').insertAdjacentHTML('afterbegin',avImg(a,'sav')+' ')});
+};
+const grid=from=>'<div class="avg">'+[0,1,2,3,4].map(i=>'<span data-a="setav" data-x="'+(from+i)+'">'+avImg(from+i)+'</span>').join('')+'</div>';
+Object.assign(A,{
+pickav:()=>show('<h3>أولاد</h3>'+grid(0)+'<h3>بنات</h3>'+grid(5),'<button class="gold" data-a="closeav">إلغاء</button>'),
+closeav:()=>{$('pop').style.display='none'},
+setav:async x=>{try{await setDoc(doc(db,'students',stu.id),{avatar:+x},{merge:true});stu.info={...stu.in
 </script></body></html>
