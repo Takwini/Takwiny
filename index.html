@@ -227,4 +227,10 @@ iframe.pdf{max-height:80svh}
 const dR=draw;
 draw=()=>{dR();document.body.dataset.p=(page[0]!='home'&&page[0]!='admin'&&!stu)?'login':page[0]};
 draw();
+ ;IM.hero='hero.jpg';
+const SKY='radial-gradient(ellipse 38% 7% at 12% 18%,#fff 35%,#fff0 70%),radial-gradient(ellipse 24% 6% at 30% 15%,#fff 35%,#fff0 70%),radial-gradient(ellipse 42% 8% at 92% 42%,#fff 35%,#fff0 70%),radial-gradient(ellipse 25% 6% at 75% 39%,#fff 35%,#fff0 70%),radial-gradient(ellipse 45% 8% at 20% 68%,#fff 35%,#fff0 70%),radial-gradient(ellipse 40% 7% at 85% 90%,#fff 35%,#fff0 70%),linear-gradient(#a8d4ff,#d6ebff 55%,#f2f9ff)';
+document.body.insertAdjacentHTML('beforeend','<style>.hr h1{font-size:3.7cqw}.hr>div{width:39%;right:.5%}</style>');
+const dS=draw;
+draw=()=>{dS();if(!C.home.bg){const s=document.body.style;s.backgroundImage=SKY;s.backgroundSize='100% 100%'}};
+draw();
 </script></body></html>
