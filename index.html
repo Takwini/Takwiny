@@ -279,4 +279,9 @@ closeav:()=>{$('pop').style.display='none'},
 setav:async x=>{try{await setDoc(doc(db,'students',stu.id),{avatar:+x},{merge:true});stu.info={...stu.info,avatar:+x};$('pop').style.display='none';draw()}catch(e){alert('الأفتار متحفظش، اتأكد من النت')}}
 });
 draw();
+ ;let ready=false;
+const dW=draw;
+draw=()=>{dW();if(page[0]!='home'&&(!ready||(auth.currentUser&&!stu&&!admin)))$('m').innerHTML=box('⏳ جاري تحميل حسابك...')};
+auth.authStateReady().then(()=>{ready=true;draw()});
+draw();
 </script></body></html>
